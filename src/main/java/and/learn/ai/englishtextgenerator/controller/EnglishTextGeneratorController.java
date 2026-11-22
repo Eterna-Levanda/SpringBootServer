@@ -1,6 +1,5 @@
-package and.learn.controller.ai;
+package and.learn.ai.englishtextgenerator.controller;
 
-import and.learn.ai.englishtextgenerator.EnglishTextGeneratorMain;
 import and.learn.ai.englishtextgenerator.EnglishTextGeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,4 +1,4 @@
-package and.learn.config.completablefuture;
+package and.learn.thread.completablefuture.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

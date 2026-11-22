@@ -1,4 +1,4 @@
-package and.learn.config.retryable;
+package and.learn.retryable.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
