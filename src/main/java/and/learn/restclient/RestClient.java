@@ -1,10 +1,12 @@
 package and.learn.restclient;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -14,8 +16,13 @@ import java.util.Map;
  * Client REST generico per l'invio di richieste HTTP utilizzando RestTemplate di Spring.
  * Supporta POST con body JSON e header personalizzati, e GET con header.
  */
+@Service
 public class RestClient {
 
+
+    /*Questo RestTemplate è il Bean creato e definito nel ClientConfig
+     e possiede un interceptor per loggare le chiamate effettuate
+   */
     private final RestTemplate restTemplate;
 
     /**
@@ -23,7 +30,7 @@ public class RestClient {
      *
      * @param restTemplate il RestTemplate di Spring da utilizzare per le richieste HTTP
      */
-    public RestClient(RestTemplate restTemplate) {
+    public RestClient(@Qualifier("restTemplatePersonalizzato") RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
     }
 
