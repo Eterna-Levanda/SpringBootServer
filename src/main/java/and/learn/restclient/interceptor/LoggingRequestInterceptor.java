@@ -13,10 +13,11 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
-/**Intercetta le chiamate in uscita dal microservizio per loggare la request e la response.
- * NB: Per poter loggare la response, la chiamata http viene effettuata all'interno del metodo intercept
- * NB2: Per permettere al client di leggere la response, il metodo logResponse usa una copia della response,
- * copiandola dallo stream di input
+/**Intercetta le chiamate in uscita dal microservizio per loggare la request e la response,
+ * quest'ultima anche in caso di errore.
+ * Per poter loggare la response, la chiamata http viene effettuata all'interno del metodo intercept
+ * Per permettere al client di leggere la response, il metodo logResponse usa una copia della response,
+ * copiandola dallo stream di input.
 */
 @Service
 @Log4j2

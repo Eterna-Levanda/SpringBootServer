@@ -1,10 +1,9 @@
 package and.learn.restclient;
 
+import and.learn.restclient.request.Request;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/RestSender")
@@ -13,13 +12,13 @@ public class RestSenderController {
     @Autowired
     private RestClient restClient;
 
+    /** Per richiamarla
+      http://localhost:8080/RestSender?url=http://localhost:8080
+     * */
     @GetMapping
-    public String sendRequestGet(
-            @RequestParam String url,
-            @RequestParam(required = false) Map<String, String> queryParams,
-            @RequestHeader(required = false) Map<String, String> headers) {
+    public String sendRequestGet(@RequestParam String url) {
 
-        ResponseEntity<String> response = restClient.get(url, queryParams, headers, String.class);
+        ResponseEntity<String> response = restClient.get(url, null, null, String.class);
 
         StringBuilder result = new StringBuilder();
         result.append("Status: ").append(response.getStatusCode()).append("</BR>");
@@ -31,13 +30,10 @@ public class RestSenderController {
     @PostMapping
     public String sendRequestPost(
             @RequestParam String url,
-            @RequestParam(required = false) Map<String, String> queryParams,
-            @RequestParam(required = false) String body,
-            @RequestParam(required = false, defaultValue = "application/json") String contentType,
-            @RequestHeader(required = false) Map<String, String> headers) {
+            @RequestBody(required = false) Request request) {
 
-        ResponseEntity<String> response = restClient.post(url, queryParams, body, contentType, headers, String.class);
-        
+        ResponseEntity<String> response = restClient.post(url, request.getQueryParam(), request.getBody(), request.getContentType(), request.getHeader(), String.class);
+
         StringBuilder result = new StringBuilder();
         result.append("Status: ").append(response.getStatusCode()).append("\n");
         result.append("Headers: ").append(response.getHeaders()).append("\n");
