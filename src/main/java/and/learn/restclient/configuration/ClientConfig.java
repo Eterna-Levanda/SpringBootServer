@@ -22,10 +22,14 @@ public class ClientConfig {
                                         LoggingRequestInterceptor loggingRequestInterceptor,
                                         CustomErrorHandler customErrorHandler) {
 
+        SimpleClientHttpRequestFactory simpleClientRequestFactory = new SimpleClientHttpRequestFactory();
+        simpleClientRequestFactory.setConnectTimeout(2000);
+        simpleClientRequestFactory.setReadTimeout(2000);
+
         return restTemplateBuilder
                 //BufferingClientHttpRequestFactory mantiene in memoria il body della response:
                 //così l'interceptor può leggerlo per loggarlo e il RestTemplate può rileggerlo dopo
-                .requestFactory(() -> new BufferingClientHttpRequestFactory(new SimpleClientHttpRequestFactory()))
+                .requestFactory(() -> new BufferingClientHttpRequestFactory(simpleClientRequestFactory))
                 //Aggiunta di un interceptor personalizzato per intercettare le chiamate in uscita e loggare request e response
                 .additionalInterceptors(loggingRequestInterceptor)
                 //error handler per la gestione degli errori ricevuti dal server chiamato
