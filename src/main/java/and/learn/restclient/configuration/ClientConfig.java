@@ -1,7 +1,7 @@
 package and.learn.restclient.configuration;
 
 import and.learn.restclient.errorhandler.CustomErrorHandler;
-import and.learn.restclient.interceptor.LoggingRequestInterceptor;
+import and.learn.restclient.interceptor.RestTemplateLoggerInterceptor;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,7 +19,7 @@ public class ClientConfig {
     * annotate con Autowired */
     @Bean(name = "restTemplatePersonalizzato")
     public RestTemplate getRestTemplate(RestTemplateBuilder restTemplateBuilder,
-                                        LoggingRequestInterceptor loggingRequestInterceptor,
+                                        RestTemplateLoggerInterceptor restTemplateLoggerInterceptor,
                                         CustomErrorHandler customErrorHandler) {
 
         SimpleClientHttpRequestFactory simpleClientRequestFactory = new SimpleClientHttpRequestFactory();
@@ -31,7 +31,7 @@ public class ClientConfig {
                 //così l'interceptor può leggerlo per loggarlo e il RestTemplate può rileggerlo dopo
                 .requestFactory(() -> new BufferingClientHttpRequestFactory(simpleClientRequestFactory))
                 //Aggiunta di un interceptor personalizzato per intercettare le chiamate in uscita e loggare request e response
-                .additionalInterceptors(loggingRequestInterceptor)
+                .additionalInterceptors(restTemplateLoggerInterceptor)
                 //error handler per la gestione degli errori ricevuti dal server chiamato
                 .errorHandler(customErrorHandler)
                 .build();

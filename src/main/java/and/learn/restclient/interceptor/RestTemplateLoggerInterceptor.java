@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets;
 */
 @Service
 @Log4j2
-public class LoggingRequestInterceptor implements ClientHttpRequestInterceptor {
+public class RestTemplateLoggerInterceptor implements ClientHttpRequestInterceptor {
 
     @Override
     public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution) throws IOException {
